@@ -409,6 +409,17 @@ footer{background:#0b1130}
  .card .shot img,.card:has(.imp) .shot img{max-height:120px}.vs button{padding:5px}
 }
 @media(min-width:861px) and (max-height:600px){.card>.shot{display:none}}
+/* ---- hero fills wide screens ---- */
+@media(min-width:1100px){
+ :root{--edge-x:clamp(22px,3.6vw,72px)}
+ .nav{padding-inline:var(--edge-x)}
+ .hero{left:var(--edge-x);width:clamp(430px,33vw,620px);padding:72px 0 24px}
+ .hero p.role{font-size:clamp(19px,1.45vw,27px);margin-bottom:14px}
+ .hero h1{font-size:clamp(52px,min(5.2vw,11.5svh),104px);line-height:1;font-stretch:118%}
+ .hero p:not(.role){font-size:clamp(18px,1.35vw,25px);margin:22px 0 34px;max-width:30em;line-height:1.5}
+ .lb{font-size:clamp(12px,.85vw,15px)}.lb.main{font-size:clamp(15px,1.1vw,20px)}
+ .hero .row{gap:12px}.hero .row .btn{min-height:clamp(48px,6.4svh,60px);padding:0 clamp(18px,1.6vw,30px);font-size:clamp(15px,1.05vw,19px)}
+}
 </style>
 </head>
 <body>
@@ -805,8 +816,8 @@ let over=null;
 function resize(){W=stage.clientWidth;H=stage.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();first=true;over=null}
 new ResizeObserver(resize).observe(stage);
 const probe=new T.PerspectiveCamera(28,1,1,900),hero=stage.querySelector('.hero');
-function fit(narrow){const split=!narrow&&W>=1100,left=split?hero.offsetLeft+hero.offsetWidth+8:(narrow?4:8),right=W-(narrow?4:22),top=split?70:hero.offsetHeight+(narrow?10:0),bottom=H-(narrow?22:26),side=0,
-  el=narrow?.74:split?.84:.72,az=narrow?1.2:split?.3:.14,aw=right-left,ah=Math.max(120,bottom-top);let d=70,cx=0,cy=0;
+function fit(narrow){const split=!narrow&&W>=1100,left=split?hero.offsetLeft+hero.offsetWidth+8:(narrow?4:8),right=W-(narrow?4:12),top=split?document.querySelector('.nav').offsetHeight+6:hero.offsetHeight+(narrow?10:0),bottom=H-(narrow?22:14),side=0,
+  el=narrow?.74:split?Math.asin(Math.max(.66,Math.min(.9,34.8*(bottom-top)/((right-left)*24.8)))):.72,az=narrow?1.2:split?.09:.14,aw=right-left,ah=Math.max(120,bottom-top);let d=70,cx=0,cy=0;
   for(let n=0;n<4;n++){probe.aspect=W/H;probe.updateProjectionMatrix();probe.position.set(d*Math.cos(el)*Math.sin(az),d*Math.sin(el),d*Math.cos(el)*Math.cos(az));probe.lookAt(0,0,0);probe.updateMatrixWorld();
     let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of[-17.4,17.4])for(const z of[-12.4,12.4])for(const y of[-1.7,0]){v.set(x,y,z).project(probe);const px=(v.x+1)/2*W,py=(1-v.y)/2*H;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
     cx=(x0+x1)/2;cy=(y0+y1)/2;d*=Math.max((x1-x0)/aw,(y1-y0)/ah)}
