@@ -195,11 +195,91 @@ dialog dt{color:var(--mute)}dialog dd{margin:0}
  .btn{padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- design tokens and polish ---- */
+:root{--ink:#0b1130;--mute:#4f587a;--mist:#eef2fc;--line:#dfe5f5;--r1:12px;--r2:20px;
+ --e1:0 1px 2px rgba(36,54,255,.06),0 8px 24px -14px rgba(36,54,255,.28);
+ --e2:0 2px 6px rgba(36,54,255,.06),0 28px 56px -28px rgba(36,54,255,.42);
+ --h2:clamp(32px,4vw,54px);--gut:max(var(--pad),calc((100vw - 1140px)/2))}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.028em}
+.nav{padding:10px var(--gut);background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(36,54,255,.45)}
+.logo img{width:40px;height:40px}
+.nav a:not(.logo):hover{background:var(--mist)}
+.btn{min-height:46px;font-size:15px}
+/* stage background: sky, floor glow, fine grid */
+.stage{background:radial-gradient(58% 30% at 50% 86%,rgba(36,54,255,.13),transparent 72%),radial-gradient(46% 40% at 8% 8%,rgba(0,184,255,.20),transparent 70%),radial-gradient(46% 40% at 94% 10%,rgba(108,92,255,.17),transparent 70%),linear-gradient(180deg,#e4ebfd 0,#f4f7ff 48%,#fff 70%,#edf1fc 100%)}
+.stage::before{opacity:.38;background-size:48px 48px}
+.hero{padding-top:clamp(80px,11.5svh,118px)}
+.hero p{margin:8px auto 12px}
+.hero h1{font-size:clamp(36px,min(5vw,9svh),74px);font-stretch:116%}
+.hero p{font-size:clamp(16px,1.4vw,19px)}
+/* yard card and dock */
+.card{left:var(--gut);width:min(372px,34vw);padding:22px;border-radius:var(--r2);border:1px solid var(--line);box-shadow:var(--e2)}
+.card h2{font-size:clamp(21px,1.9vw,27px);line-height:1.1;margin-bottom:10px}
+.card .k{font-size:14px;margin-bottom:6px}.card p{font-size:15px;line-height:1.55}
+.card .facts span{font-size:13px}
+.shot{border-radius:var(--r1);margin-bottom:14px}.shot img{max-height:min(188px,22svh)}
+.card:has(.imp) .shot img{max-height:min(150px,15svh)}
+.card:has(.imp) .facts{margin-bottom:12px}
+.dock,.lb{border:1px solid var(--line);box-shadow:var(--e1)}
+.dock{box-shadow:var(--e2)}
+/* page rhythm */
+.band{padding:clamp(64px,7vw,104px) var(--pad)}
+.wrap{max-width:1140px}
+h2.big,.two h2{font-size:var(--h2);font-stretch:116%}
+.sh{margin-bottom:28px}
+.case{background:linear-gradient(180deg,#fff,#f6f8fe)}
+.nums{gap:16px;margin-top:32px}
+.nums div{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:22px;box-shadow:var(--e1)}
+.nums dt{font-size:clamp(36px,4vw,52px)}.nums dd{font-size:15px;line-height:1.5}
+.story{margin-top:44px}
+#work{background:radial-gradient(40% 30% at 100% 0,rgba(108,92,255,.12),transparent 70%),radial-gradient(40% 30% at 0 100%,rgba(0,184,255,.13),transparent 70%),var(--mist)}
+#list{display:grid;gap:10px}
+.filter{background:#fff;box-shadow:var(--e1)}
+.wk{grid-template-columns:128px minmax(0,1.5fr) minmax(0,1fr) auto;gap:22px;padding:14px 22px 14px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--e1);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.wk:hover,.wk:focus-visible{background:#fff;color:var(--ink);padding-left:14px;border-radius:16px;border-color:var(--co);transform:translateY(-2px);box-shadow:var(--e2)}
+.wk:hover h3{color:var(--co)}
+.th img{width:128px;height:76px}
+.wk h3{font-size:clamp(19px,1.8vw,24px);font-stretch:108%}
+.wk .meta{font-size:15px;color:var(--mute);opacity:1}
+.about{background:radial-gradient(45% 70% at 14% 50%,rgba(0,184,255,.14),transparent 70%),#fff}
+.about .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
+.me{width:min(340px,100%);background:#fff;border:8px solid #fff;border-radius:999px 999px var(--r2) var(--r2);box-shadow:14px 14px 0 var(--sig),var(--e2)}
+.me img{border-radius:999px 999px 12px 12px}
+.lead{font-size:clamp(24px,2.6vw,36px);line-height:1.2}
+#experience{background:var(--mist)}
+.two{gap:20px}
+.two>div{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:clamp(20px,2.6vw,34px);box-shadow:var(--e1)}
+.two h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:20px}
+.xp summary{padding:16px 0;grid-template-columns:8.5em minmax(0,1fr) 28px}.xp ul{padding-left:calc(8.5em + 34px);font-size:15px}
+.xp b{font-size:17px}
+.tags span{font-size:14px;padding:6px 12px}
+.contact{background:radial-gradient(50% 90% at 85% 0,rgba(0,184,255,.55),transparent 70%),radial-gradient(50% 90% at 10% 100%,rgba(108,92,255,.6),transparent 70%),#2436ff}
+.contact h2{font-size:clamp(36px,5.6vw,76px);line-height:1}
+.mail{font-size:clamp(19px,2.2vw,28px);margin:22px auto 26px}
+dialog{box-shadow:0 40px 90px -30px rgba(36,54,255,.55)}
+dialog::backdrop{background:rgba(22,32,96,.5)}
+.imph{font-size:20px;margin-top:36px;color:var(--co)}
+.nums{margin-top:14px}
+.nums div{border-top:4px solid var(--co)}
+.scale{max-width:none;margin:20px 0 0;color:var(--mute);font-size:16px}.scale b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+.card p.imp{background:#f4ffb8;border-radius:var(--r1);padding:10px 12px;color:var(--ink);font-size:14px;font-weight:500;line-height:1.45;margin-bottom:12px}.imp b{display:block;color:var(--co);font-size:12px}
+@media(max-width:860px){
+ .card p.imp{font-size:13px;padding:8px 10px}
+ .card:has(.imp) .shot img{max-height:min(100px,12svh)}
+ .card:has(.imp)>p:not(.imp):not(.k){display:none}
+ .card{left:12px;right:12px;width:auto;padding:18px}
+ .about .wrap,.two{grid-template-columns:minmax(0,1fr)}
+ .wk{grid-template-columns:76px minmax(0,1fr) auto;gap:4px 14px;padding:12px}.wk:hover,.wk:focus-visible{padding-left:12px}
+ .th img{width:76px;height:56px}.wk h3{font-size:18px}.wk .meta{font-size:14px}
+ .nums{gap:12px}
+}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top"><img src="img/avatar.webp" alt="" width="160" height="160"><span><b>Product Manager</b>Motor Sights International<i>, Bogor</i></span></a>
+  <a class="opt" href="#case">Case study</a>
   <a href="#work">Work</a>
   <a class="opt" href="#about">About</a>
   <a class="opt" href="#experience">Experience</a>
@@ -230,11 +310,13 @@ dialog dt{color:var(--mute)}dialog dd{margin:0}
   <div class="wrap">
     <h2 class="big" id="ch">Case study:<br>Fleet Management</h2>
     <p class="intro">A fleet management platform for mining and logistics companies that run trucks every day, on and off road.</p>
+    <h3 class="imph">Impact</h3>
     <dl class="nums">
-      <div><dt>76</dt><dd>telematics units with 12 customers across 4 regions, as of December 2026</dd></div>
-      <div><dt>35</dt><dd>units rolled out for one customer, with me as project PIC and implementation lead</dd></div>
-      <div><dt>6 days</dt><dd>of a one-truck trial surfaced 86 overspeed events and 2 h 37 m of idling in a single day</dd></div>
+      <div><dt>Every trip</dt><dd>counted automatically from loading to dumping and checked by GPS, replacing ritase written on time sheets</dd></div>
+      <div><dt>5.97%</dt><dd>better fuel ratio while the driver was coached, in a one-truck trial at a nickel site</dd></div>
+      <div><dt>86</dt><dd>overspeed events surfaced in 6 days of that trial, plus 2 h 37 m of idling in a single day</dd></div>
     </dl>
+    <p class="scale"><b>76</b> telematics units with 12 customers across 4 regions, as of December 2026. <b>35</b> units rolled out for one customer, with me as project PIC and implementation lead.</p>
     <div class="story">
       <h3>Problem</h3>
       <p>Fleet data is often scattered: GPS in one app, fuel reports in spreadsheets, tyre records on paper and camera footage nobody opens. When trips are logged by hand, idle time and fuel loss show up only after they have cost money.</p>
@@ -334,7 +416,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- list, experience, skills, dialog ---- */
-$('list').innerHTML=projects.map((p,i)=>`<button class="wk" type="button" data-i="${i}" data-g="${p.g}"><span class="th">${p.shots?`<img src="img/${p.shots[0][0]}.webp" alt="" loading="lazy">`:''}</span><h3>${esc(p.t)}</h3><span class="meta">${esc(p.k)}</span><span class="yr">${p.y}</span></button>`).join('');
+$('list').innerHTML=[2,3,0,1,4,5,6,7,8,9,10].map(i=>[projects[i],i]).map(([p,i])=>`<button class="wk" type="button" data-i="${i}" data-g="${p.g}"><span class="th">${p.shots?`<img src="img/${p.shots[0][0]}.webp" alt="" loading="lazy">`:''}</span><h3>${esc(p.t)}</h3><span class="meta">${esc(p.k)}</span><span class="yr">${p.y}</span></button>`).join('');
 $('stack').innerHTML=stack.map(([h,t])=>`<div><h3>${esc(h)}</h3><div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 $('xp').innerHTML=xp.map(([t,b,c,l],i)=>`<li><details${i?'':' open'}><summary><time>${esc(t)}</time><span><b>${esc(b)}</b><em>${esc(c)}</em></span></summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details></li>`).join('');
 $('yr').textContent=new Date().getFullYear();
@@ -358,7 +440,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('farhanfaria
 
 /* ---- tour: scroll position is the single source of truth ---- */
 const places=[
- {n:'Fleet',p:2,v:[2,3],o:'A second fleet platform with engine status, trip cycles, operational reports and drone-updated site maps.',d:'Live GPS tracking, trips, geofence alerts, maintenance and daily checks for mining and logistics fleets.'},
+ {n:'Fleet',p:2,v:[2,3],imp:'Trips counted automatically. Fuel ratio 5.97% better in a coached trial.',o:'A second fleet platform with engine status, trip cycles, operational reports and drone-updated site maps.',d:'Live GPS tracking, trips, geofence alerts, maintenance and daily checks for mining and logistics fleets.'},
  {n:'Tyres',p:0,v:[0,1],o:'A second tyre system covering registration, tyre cycle layouts, inventory, repair, scrap and reports.',d:'Every tyre mapped by axle position and followed from receipt through installation and inspection.'},
  {n:'Barge',p:4,d:'Barge tracking and master data with role-based access for five user levels.'},
  {n:'Charging',p:5,d:'An Android Automotive app linking the charger and the bus battery over CAN Bus.'},
@@ -382,7 +464,7 @@ function show(i){if(i===cur)return;cur=i;
   const b=$('dock').children[i];$('dock').scrollTo({left:b.offsetLeft-$('dock').clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
   if(!i)return;
   const s=places[i-1],pi=s.v?s.v[pickV[i]||0]:s.p,p=projects[pi],eng=!!s.t,desc=pickV[i]?s.o:s.d;
-  $('card').innerHTML=`${s.v?`<div class="vs" role="group" aria-label="Choose a version">${s.v.map((x,j)=>`<button type="button" data-v="${j}" aria-pressed="${x===pi}">${['At Motor Sights','Other build'][j]}</button>`).join('')}</div>`:''}${p.shots&&!eng?`<button class="shot" type="button" id="shot" aria-label="See screens of ${esc(p.t)}"><img src="img/${p.shots[0][0]}.webp" alt="${esc(p.shots[0][1])} screen" width="1200" height="750"></button>`:''}<p class="k">${esc(s.k||p.k)}</p><h2>${esc(s.t||p.t)}</h2><p>${esc(desc)}</p><div class="facts">${eng?'<span>2021 to 2022</span><span>3 builds</span>':`<span>${p.y}</span><span>${esc(p.role)}</span>`}</div><div class="row"><button class="btn fill" type="button" id="more">${eng?'See the builds':'Details'}</button><button class="btn" type="button" id="nxp">${i<N?'Next stop':'Overview'}</button></div>`;
+  $('card').innerHTML=`${s.v?`<div class="vs" role="group" aria-label="Choose a version">${s.v.map((x,j)=>`<button type="button" data-v="${j}" aria-pressed="${x===pi}">${['Product 1','Product 2'][j]}</button>`).join('')}</div>`:''}${p.shots&&!eng?`<button class="shot" type="button" id="shot" aria-label="See screens of ${esc(p.t)}"><img src="img/${p.shots[0][0]}.webp" alt="${esc(p.shots[0][1])} screen" width="1200" height="750"></button>`:''}<p class="k">${esc(s.k||p.k)}</p><h2>${esc(s.t||p.t)}</h2><p>${esc(desc)}</p>${s.imp&&!pickV[i]?`<p class="imp"><b>Impact</b>${esc(s.imp)}</p>`:''}<div class="facts">${eng?'<span>2021 to 2022</span><span>3 builds</span>':`<span>${p.y}</span><span>${esc(p.role)}</span>`}</div><div class="row"><button class="btn fill" type="button" id="more">${eng?'See the builds':'Details'}</button><button class="btn" type="button" id="nxp">${i<N?'Next stop':'Overview'}</button></div>`;
   $('more').onclick=()=>openP(pi);
   if($('shot'))$('shot').onclick=()=>openP(pi);
   $('card').querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{pickV[i]=+b.dataset.v;cur=-1;show(i);$('card').querySelector(`[data-v="${b.dataset.v}"]`).focus()});
@@ -419,6 +501,7 @@ const tyre=(g,x,y,z,r=.6,flat=false)=>{const o=new T.Group();o.position.set(x,y,
   add(o,new T.TorusGeometry(r*.68,r*.32,14,32),C.ink);const h=cyl(o,r*.38,r*.38,r*.25,C.grey,0,0,0);h.rotation.x=Math.PI/2;if(flat)o.rotation.x=Math.PI/2;return o};
 
 /* ground */
+const base=add(scene,rbox(36,.7,26,.34),0xc4cfff,0,-1.75,0);base.castShadow=false;
 const ground=add(scene,rbox(34,1,24,.5),C.white,0,-.5,0);ground.castShadow=false;
 const roadShape=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
 const rs=roadShape(31.4,21.4,4);rs.holes.push(roadShape(27.6,17.6,2.4));
@@ -543,6 +626,7 @@ ticks.push((t,dt)=>{for(let i=1;i<360;i+=3){dust[i]=(dust[i]+dt*.5)%9}motes.geom
 const labels=places.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='lb';b.innerHTML=`<i></i>${esc(s.n)}`;b.onclick=()=>go(i+1);$('labels').append(b);return b});
 
 /* camera */
+scene.fog=new T.Fog(0xf1f4fe,200,400);let fogK=0;
 let W=1,H=1,yaw=0,pitch=0,hot=-1,first=true,visible=true,last=performance.now(),clock=0;
 const view={t:new T.Vector3(),d:80,el:.6,az:.45,ox:0,oy:0},v=new T.Vector3();
 let over=null;
@@ -552,14 +636,14 @@ const probe=new T.PerspectiveCamera(28,1,1,900),hero=stage.querySelector('.hero'
 function fit(narrow){const top=hero.offsetHeight+(narrow?16:26),bottom=H-(narrow?80:36),side=narrow?10:Math.max(24,W*.04),
   el=narrow?.74:.64,az=narrow?1.2:.14,aw=W-side*2,ah=Math.max(120,bottom-top);let d=70,cx=0,cy=0;
   for(let n=0;n<4;n++){probe.aspect=W/H;probe.updateProjectionMatrix();probe.position.set(d*Math.cos(el)*Math.sin(az),d*Math.sin(el),d*Math.cos(el)*Math.cos(az));probe.lookAt(0,0,0);probe.updateMatrixWorld();
-    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of[-15.6,15.6])for(const z of[-10.6,10.6])for(const y of[0,narrow?1:2]){v.set(x,y,z).project(probe);const px=(v.x+1)/2*W,py=(1-v.y)/2*H;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of[-15.6,15.6])for(const z of[-10.6,10.6])for(const y of[-1.6,narrow?1:2]){v.set(x,y,z).project(probe);const px=(v.x+1)/2*W,py=(1-v.y)/2*H;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
     cx=(x0+x1)/2;cy=(y0+y1)/2;d*=Math.max((x1-x0)/aw,(y1-y0)/ah)}
   return{d,el,az,ox:(cx-W/2)/W,oy:(cy-(top+bottom)/2)/H}}
 document.fonts.ready.then(()=>over=null);
 function goal(){const narrow=W<=860,a=W/H,half=Math.tan(T.MathUtils.degToRad(cam.fov/2));
   if(cur<=0){over=over||fit(narrow);return{t:v.set(0,0,0),...over}}
-  const g=groups[cur-1],d=Math.max((narrow?4.6:6.2)/(half*a),(narrow?7.4:5)/half)*(g.userData.zoom||1);
-  return{t:v.set(g.position.x,1.4,g.position.z),d,el:g.userData.el??.46,az:g.userData.az??.5,ox:narrow?0:-.17,oy:narrow?.2:0}}
+  const g=groups[cur-1],d=Math.max((narrow?5:7.4)/(half*a),(narrow?8:6)/half)*(g.userData.zoom||1);
+  return{t:v.set(g.position.x,1.4,g.position.z),d,el:cur===7?1.02:Math.max(.62,g.userData.el??.62),az:g.userData.az??.5,ox:narrow?0:-.17,oy:narrow?.2:0}}
 resize();
 function frame(now){
   const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
@@ -570,7 +654,7 @@ function frame(now){
   view.t.lerp(q.t,k);for(const p of['d','el','az','ox','oy'])view[p]+=(q[p]-view[p])*k;
   const az=view.az+yaw,el=Math.max(.2,Math.min(1.3,view.el+pitch));
   cam.position.set(view.t.x+view.d*Math.cos(el)*Math.sin(az),view.t.y+view.d*Math.sin(el),view.t.z+view.d*Math.cos(el)*Math.cos(az));
-  cam.lookAt(view.t);cam.setViewOffset(W,H,view.ox*W,view.oy*H,W,H);
+  cam.lookAt(view.t);{const s=cur>0;fogK+=((s?1:0)-fogK)*k;scene.fog.near=view.d*(1.02+(1-fogK));scene.fog.far=view.d*(1.75+2*(1-fogK))}cam.setViewOffset(W,H,view.ox*W,view.oy*H,W,H);
   groups.forEach((g,i)=>{if(i)g.position.y+=((hot===i?.45:0)-g.position.y)*.18});
   links.visible=core.visible=orbit[0].visible=orbit[1].visible=cur<=0;
   R.render(scene,cam);
