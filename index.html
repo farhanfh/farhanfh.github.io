@@ -688,12 +688,12 @@ const lane=roadShape(29.5,19.5,3.2).getSpacedPoints(400).map(p=>new T.Vector3(p.
 for(let i=0;i<400;i+=6){const a=lane[i],b=lane[(i+2)%400],m=add(scene,new T.PlaneGeometry(a.distanceTo(b),.1),C.white,(a.x+b.x)/2,.02,(a.z+b.z)/2);m.rotation.set(-Math.PI/2,0,Math.atan2(a.z-b.z,b.x-a.x));m.castShadow=false}
 
 const ticks=[],groups=[];
-function place(i,x,z,h){const g=new T.Group();g.position.set(x*1.07,0,z*1.05);const sc=i<3?1.38:.9;g.scale.setScalar(sc);g.userData={i,h:h*sc};scene.add(g);groups[i]=g;
+function place(i,x,z,h){const g=new T.Group();g.position.set(x*1.07,0,z*(z<0?.93:1.05));const sc=i<3?1.38:.9;g.scale.setScalar(sc);g.userData={i,h:h*sc};scene.add(g);groups[i]=g;
   const pad=add(g,rbox(7,.16,6,.08),0xf0f2f8,0,.06,0);pad.castShadow=false;return g}
 
 /* 1 fleet: haul truck on the loop road */
 const truck=new T.Group();truck.userData={i:0,h:3.6};scene.add(truck);groups[0]=truck;
-const body=new T.Group();truck.add(body);truck.scale.setScalar(1.45);truck.userData.h=5.1;
+const body=new T.Group();truck.add(body);truck.scale.setScalar(1.18);truck.userData.h=3.9;
 box(body,3.6,.35,1.3,C.ink,0,.75,0);box(body,1.15,1.15,1.7,C.co,1.35,1.5,0,.22);box(body,.1,.5,1.35,C.glass,1.95,1.72,0,.04);
 const bed=box(body,2.4,.95,2,C.sig,-.55,1.5,0,.18);bed.rotation.z=.07;
 for(let k=0;k<9;k++)add(body,new T.DodecahedronGeometry(.3+(k%3)*.07),0x6a6f84,-1.4+(k%5)*.42,2.05+(k%2)*.12,(k%3-1)*.5);
@@ -817,9 +817,11 @@ function resize(){W=stage.clientWidth;H=stage.clientHeight;R.setPixelRatio(Math.
 new ResizeObserver(resize).observe(stage);
 const probe=new T.PerspectiveCamera(28,1,1,900),hero=stage.querySelector('.hero');
 function fit(narrow){const split=!narrow&&W>=1100,left=split?hero.offsetLeft+hero.offsetWidth+8:(narrow?4:8),right=W-(narrow?4:12),top=split?document.querySelector('.nav').offsetHeight+6:hero.offsetHeight+(narrow?10:0),bottom=H-(narrow?22:14),side=0,
-  el=narrow?.74:split?Math.asin(Math.max(.66,Math.min(.9,34.8*(bottom-top)/((right-left)*24.8)))):.72,az=narrow?1.2:split?.09:.14,aw=right-left,ah=Math.max(120,bottom-top);let d=70,cx=0,cy=0;
+  el=narrow?.74:split?.53:.72,az=narrow?1.2:split?.52:.14,aw=right-left,ah=Math.max(120,bottom-top);let d=70,cx=0,cy=0;
   for(let n=0;n<4;n++){probe.aspect=W/H;probe.updateProjectionMatrix();probe.position.set(d*Math.cos(el)*Math.sin(az),d*Math.sin(el),d*Math.cos(el)*Math.cos(az));probe.lookAt(0,0,0);probe.updateMatrixWorld();
-    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of[-17.4,17.4])for(const z of[-12.4,12.4])for(const y of[-1.7,0]){v.set(x,y,z).project(probe);const px=(v.x+1)/2*W,py=(1-v.y)/2*H;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const pts=[];for(const x of[-17.4,17.4])for(const z of[-12.4,12.4])for(const y of[-1.7,0])pts.push([x,y,z]);
+    if(!narrow)for(const x of[-13,13])pts.push([x,4.1,-9.8]);
+    for(const q of pts){v.set(...q).project(probe);const px=(v.x+1)/2*W,py=(1-v.y)/2*H-(q[1]>1?28:0);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
     cx=(x0+x1)/2;cy=(y0+y1)/2;d*=Math.max((x1-x0)/aw,(y1-y0)/ah)}
   return{d,el,az,ox:(cx-(left+right)/2)/W,oy:(cy-(top+bottom)/2)/H}}
 document.fonts.ready.then(()=>over=null);
@@ -841,10 +843,10 @@ function frame(now){
   groups.forEach((g,i)=>{if(i)g.position.y+=((hot===i?.45:0)-g.position.y)*.18});
   links.visible=core.visible=orbit[0].visible=orbit[1].visible=cur<=0;
   R.render(scene,cam);
-  if(cur<=0){const placed=[];
+  if(cur<=0){const placed=[],minY=document.querySelector('.nav').offsetHeight+4;
     groups.map((g,i)=>{v.set(g.position.x,g.userData.h,g.position.z).project(cam);const b=labels[i],w=b.offsetWidth;
-      return{b,i,w,x:Math.max(6,Math.min(W-w-6,(v.x+1)/2*W-w/2)),y:(1-v.y)/2*H-30}}).sort((p,q)=>q.y-p.y).forEach(l=>{
-      for(let n=0;n<6;n++){const o=placed.find(o=>l.x<o.x+o.w+8&&o.x<l.x+l.w+8&&Math.abs(l.y-o.y)<38);if(!o)break;l.y=o.y-40}
+      return{b,i,w,h:b.offsetHeight,x:Math.max(6,Math.min(W-w-6,(v.x+1)/2*W-w/2)),y:(1-v.y)/2*H-30}}).sort((p,q)=>(p.i===0)-(q.i===0)||q.y-p.y).forEach(l=>{l.y=Math.max(minY,l.y);let dir=-1;
+      for(let n=0;n<8;n++){const o=placed.find(o=>l.x<o.x+o.w+6&&o.x<l.x+l.w+6&&l.y<o.y+o.h+5&&o.y<l.y+l.h+5);if(!o)break;if(dir<0&&o.y-l.h-6<minY)dir=1;l.y=dir<0?o.y-l.h-6:o.y+o.h+6}
       placed.push(l);l.b.style.transform=`translate(${l.x}px,${l.y}px)`;l.b.classList.toggle('hot',hot===l.i)})}
 }
 R.setAnimationLoop(frame);
