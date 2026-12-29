@@ -435,6 +435,8 @@ footer{background:#0b1130}
 .thumbs button[aria-current=true]{border-color:var(--co);opacity:1;box-shadow:0 0 0 2px var(--co)}
 .thumbs img{width:100%;height:100%;object-fit:cover;object-position:left top}
 @media(max-width:600px){.car .pic,.arr{--gh:34svh}.car .pic{height:34svh}.arr{top:17svh;width:44px;height:44px;font-size:28px}.thumbs button{width:72px;height:46px}}
+.lb.ghost{opacity:.12;pointer-events:none}
+.stage.in .lb{opacity:0}
 </style>
 </head>
 <body>
@@ -844,7 +846,7 @@ function fit(narrow){const split=!narrow&&W>=1100,left=split?hero.offsetLeft+her
     if(!narrow)for(const x of[-13,13])pts.push([x,4.1,-9.8]);
     for(const q of pts){v.set(...q).project(probe);const px=(v.x+1)/2*W,py=(1-v.y)/2*H-(q[1]>1?28:0);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
     cx=(x0+x1)/2;cy=(y0+y1)/2;d*=Math.max((x1-x0)/aw,(y1-y0)/ah)}
-  return{d,el,az,ox:(cx-(left+right)/2)/W,oy:(cy-(top+bottom)/2)/H}}
+  return{d:split?d*.93:d,el,az,ox:(cx-(left+right)/2)/W+(split?.028:0),oy:(cy-(top+bottom)/2)/H}}
 document.fonts.ready.then(()=>over=null);
 function goal(){const narrow=W<=860,a=W/H,half=Math.tan(T.MathUtils.degToRad(cam.fov/2));
   if(cur<=0){over=over||fit(narrow);return{t:v.set(0,0,0),...over}}
@@ -864,10 +866,11 @@ function frame(now){
   groups.forEach((g,i)=>{if(i)g.position.y+=((hot===i?.45:0)-g.position.y)*.18});
   links.visible=core.visible=orbit[0].visible=orbit[1].visible=cur<=0;
   R.render(scene,cam);
-  if(cur<=0){const placed=[],minY=document.querySelector('.nav').offsetHeight+4;
+  if(cur<=0){let tb;const truckBox=()=>{if(tb)return tb;tb=[1e9,1e9,-1e9,-1e9];groups[0].updateMatrixWorld();for(const x of[-2,2.1])for(const y of[0,2.3])for(const z of[-1,1]){v.set(x,y,z).applyMatrix4(groups[0].matrixWorld).project(cam);const px=(v.x+1)/2*W,py=(1-v.y)/2*H;tb=[Math.min(tb[0],px),Math.min(tb[1],py),Math.max(tb[2],px),Math.max(tb[3],py)]}return tb};const placed=[],minY=document.querySelector('.nav').offsetHeight+4;
     groups.map((g,i)=>{v.set(g.position.x,g.userData.h,g.position.z).project(cam);const b=labels[i],w=b.offsetWidth;
       return{b,i,w,h:b.offsetHeight,x:Math.max(6,Math.min(W-w-6,(v.x+1)/2*W-w/2)),y:(1-v.y)/2*H-30}}).sort((p,q)=>(p.i===0)-(q.i===0)||q.y-p.y).forEach(l=>{l.y=Math.max(minY,l.y);let dir=-1;
       for(let n=0;n<8;n++){const o=placed.find(o=>l.x<o.x+o.w+6&&o.x<l.x+l.w+6&&l.y<o.y+o.h+5&&o.y<l.y+l.h+5);if(!o)break;if(dir<0&&o.y-l.h-6<minY)dir=1;l.y=dir<0?o.y-l.h-6:o.y+o.h+6}
+      if(l.i){const t=truckBox();l.b.classList.toggle('ghost',l.x<t[2]&&t[0]<l.x+l.w&&l.y<t[3]&&t[1]<l.y+l.h)}
       placed.push(l);l.b.style.transform=`translate(${l.x}px,${l.y}px)`;l.b.classList.toggle('hot',hot===l.i)})}
 }
 R.setAnimationLoop(frame);
