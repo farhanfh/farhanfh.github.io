@@ -274,10 +274,68 @@ dialog::backdrop{background:rgba(22,32,96,.5)}
  .th img{width:76px;height:56px}.wk h3{font-size:18px}.wk .meta{font-size:14px}
  .nums{gap:12px}
 }
+/* case study: full-width cards on a layered floor */
+.case{position:relative;isolation:isolate;background:radial-gradient(42% 22% at 96% 10%,rgba(108,92,255,.20),transparent 70%),radial-gradient(46% 26% at 0 52%,rgba(0,184,255,.20),transparent 70%),radial-gradient(48% 24% at 90% 94%,rgba(36,54,255,.18),transparent 70%),linear-gradient(180deg,#fff 0,#edf2ff 30%,#e8eeff 100%)}
+.case::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(36,54,255,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(36,54,255,.09) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000);mask-image:linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000)}
+.story{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.story article,.story figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--e1)}
+.story article{padding:clamp(20px,2.4vw,30px)}
+.story h3{margin:0 0 10px;font-size:19px;color:var(--co)}
+.story p,.story li{max-width:none;font-size:16px;color:var(--ink)}
+.story figure{display:flex;flex-direction:column;justify-content:center;padding:14px}
+.story figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r1)}
+.story figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.story .wide{grid-column:1/-1;border-left:6px solid var(--sig)}
+.nums dd{max-width:none}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr);gap:12px}.story h3{margin-top:0}}
+.about,#experience,#work{position:relative;isolation:isolate}
+.about::before,#experience::before,#work::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(36,54,255,.08) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(36,54,255,.08) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000);mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000)}
+.about{background:radial-gradient(42% 70% at 12% 50%,rgba(0,184,255,.20),transparent 70%),radial-gradient(40% 60% at 96% 20%,rgba(108,92,255,.17),transparent 70%),linear-gradient(180deg,#fff,#edf2ff)}
+#experience{background:radial-gradient(40% 36% at 98% 8%,rgba(0,184,255,.20),transparent 70%),radial-gradient(44% 40% at 0 92%,rgba(108,92,255,.18),transparent 70%),#e9eefd}
+
+/* ---- one continuous floor under every section ---- */
+.nav{background:#fff}
+.flow{position:relative;isolation:isolate;background:radial-gradient(38% 9% at 96% 6%,rgba(108,92,255,.18),transparent 70%),radial-gradient(42% 10% at 0 22%,rgba(0,184,255,.18),transparent 70%),radial-gradient(40% 9% at 100% 42%,rgba(0,184,255,.16),transparent 70%),radial-gradient(44% 10% at 0 60%,rgba(108,92,255,.17),transparent 70%),radial-gradient(42% 10% at 100% 78%,rgba(36,54,255,.15),transparent 70%),linear-gradient(180deg,#fff 0,#eef2fe 6%,#eef2fe 100%)}
+.flow::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(36,54,255,.075) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(36,54,255,.075) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
+.flow .band,.flow .case,.flow .about,.flow #work,.flow #experience{background:none}
+.flow .case::before,.flow .about::before,.flow #work::before,.flow #experience::before{content:none}
+.flow .band{padding-block:clamp(48px,6vw,84px);scroll-margin-top:62px}
+.yard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22svh;background:linear-gradient(transparent,#fff);pointer-events:none}
+.flow .about .wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--e1);padding:clamp(24px,4vw,56px)}
+.two{align-items:stretch}
+.two>div{display:flex;flex-direction:column}
+.stack-g{flex:1;align-content:space-between}
+.flow .contact{margin:clamp(24px,4vw,48px) var(--gut) clamp(24px,4vw,48px);border-radius:32px;box-shadow:var(--e2);background:radial-gradient(50% 90% at 85% 0,rgba(0,184,255,.55),transparent 70%),radial-gradient(50% 90% at 10% 100%,rgba(108,92,255,.6),transparent 70%),#2436ff;overflow:hidden}
+footer{background:#0b1130}
+/* nav state */
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:linear-gradient(90deg,var(--co),var(--cyan));transform-origin:left;transform:scaleX(0)}
+.nav a:not(.logo):not(.cta)[aria-current=true]{background:var(--mist);color:var(--co)}
+/* motion */
+.rv{opacity:0;transform:translateY(22px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(36,54,255,.10),transparent 70%)}
+.spot:hover::after{opacity:1}
+.nums div.spot,.story article.spot{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.nums div.spot.in:hover,.story article.spot.in:hover{transform:translateY(-4px);box-shadow:var(--e2);transition-delay:0s}
+.wk.rv.in:hover{transform:translateY(-3px);transition-delay:0s}
+.story figure img{cursor:zoom-in;transition:transform .5s var(--ease)}
+.story figure:hover img{transform:scale(1.025)}
+.me{transition:box-shadow .4s var(--ease),transform .5s var(--ease)}
+.me:hover{transform:translateY(-4px);box-shadow:20px 20px 0 var(--sig),var(--e2)}
+.card>*{animation:cardin .45s var(--ease) both}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}}
+.xp summary{transition:padding-left .3s var(--ease)}.xp summary:hover{padding-left:8px}.xp summary:hover b{color:var(--co)}
+.xp ul{overflow:hidden}
+.gal img,.shot img{transition:transform .5s var(--ease),width .3s var(--ease)}
+@media(max-width:860px){.flow .contact{margin-inline:12px;border-radius:24px}}
+.flow{display:flow-root}
+@media(max-width:600px){.xp summary{grid-template-columns:minmax(0,1fr) 28px}.xp time{grid-column:1/-1}.xp ul{padding-left:18px}}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
+  <span class="prog" id="prog" aria-hidden="true"></span>
   <a class="logo" href="#top"><img src="img/avatar.webp" alt="" width="160" height="160"><span><b>Product Manager</b>Motor Sights International<i>, Bogor</i></span></a>
   <a class="opt" href="#case">Case study</a>
   <a href="#work">Work</a>
@@ -306,6 +364,7 @@ dialog::backdrop{background:rgba(22,32,96,.5)}
   <div class="steps" id="steps" aria-hidden="true"></div>
 </section>
 
+<div class="flow">
 <section class="band case" id="case" aria-labelledby="ch">
   <div class="wrap">
     <h2 class="big" id="ch">Case study:<br>Fleet Management</h2>
@@ -318,19 +377,20 @@ dialog::backdrop{background:rgba(22,32,96,.5)}
     </dl>
     <p class="scale"><b>76</b> telematics units with 12 customers across 4 regions, as of December 2026. <b>35</b> units rolled out for one customer, with me as project PIC and implementation lead.</p>
     <div class="story">
-      <h3>Problem</h3>
-      <p>Fleet data is often scattered: GPS in one app, fuel reports in spreadsheets, tyre records on paper and camera footage nobody opens. When trips are logged by hand, idle time and fuel loss show up only after they have cost money.</p>
-      <h3>My role</h3>
-      <p>I joined as a hardware trainee decoding CAN Bus data, moved to implementation lead for customer rollouts, and became product manager in October 2025. I now own the roadmap, backlog and release scope.</p>
-      <h3>What the product does</h3>
+      <article><h3>Problem</h3>
+      <p>Fleet data is often scattered: GPS in one app, fuel reports in spreadsheets, tyre records on paper and camera footage nobody opens. When trips are logged by hand, idle time and fuel loss show up only after they have cost money.</p></article>
+      <article><h3>My role</h3>
+      <p>I joined as a hardware trainee decoding CAN Bus data, moved to implementation lead for customer rollouts, and became product manager in October 2025. I now own the roadmap, backlog and release scope.</p></article>
+      <article><h3>What the product does</h3>
       <ul>
         <li>One web app for live tracking, automatic trip counting, zone speed limits, fuel, maintenance, tyres and AI camera alerts.</li>
         <li>Three packages, so a customer can start with tracking and add engine data or driver safety cameras.</li>
         <li>Engine data is read through a clamp-on CAN reader, without cutting the truck's data cables.</li>
         <li>Data tolerance is agreed per parameter with the customer during acceptance testing.</li>
-      </ul>
-      <h3>What the trial taught</h3>
-      <p>Average engine speed was 1,253 RPM, below the 1,500 to 1,900 service standard. The fuel ratio improved 5.97% while the driver was coached and slipped back when coaching stopped, so monitoring has to stay on.</p>
+      </ul></article>
+      <figure><img src="img/fms-trip.webp" alt="Trip history playback screen of the fleet management system" width="1920" height="822" loading="lazy"><figcaption>Trip history playback: route, stops and every ritase on one map.</figcaption></figure>
+      <article class="wide"><h3>What the trial taught</h3>
+      <p>Average engine speed was 1,253 RPM, below the 1,500 to 1,900 service standard. The fuel ratio improved 5.97% while the driver was coached and slipped back when coaching stopped, so monitoring has to stay on.</p></article>
     </div>
   </div>
 </section>
@@ -378,6 +438,7 @@ dialog::backdrop{background:rgba(22,32,96,.5)}
     </div>
   </div>
 </section>
+</div>
 </main>
 
 <footer><span>© <span id="yr">2026</span> Farhan Farian Hartono</span><a href="#top">Back to top</a></footer>
@@ -430,13 +491,39 @@ function openP(i){const p=projects[i];
   dlg.querySelectorAll('.gal img').forEach(im=>im.onclick=()=>im.classList.toggle('zoom'))}
 document.querySelectorAll('.wk').forEach(el=>el.onclick=()=>openP(+el.dataset.i));
 document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.wk').forEach(w=>w.hidden=b.dataset.f!=='all'&&w.dataset.g!==b.dataset.f)});
+  const run=()=>{document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.wk').forEach(w=>{w.classList.add('in');w.hidden=b.dataset.f!=='all'&&w.dataset.g!==b.dataset.f})};
+  document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(run):run()});
 document.head.insertAdjacentHTML('beforeend','<style>.wk[hidden]{display:none}</style>');
 $('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('farhanfarian9@gmail.com');toast('Email copied')}catch(e){toast('farhanfarian9@gmail.com')}};
+
+
+/* ---- page motion ---- */
+{const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const q=s=>[...document.querySelectorAll(s)];
+q('.nums>div,.story article,.two>div').forEach(e=>e.classList.add('spot'));
+q('.nums>div,.story article,.two>div,.wk').forEach(e=>e.addEventListener('pointermove',ev=>{const r=e.getBoundingClientRect();e.style.setProperty('--mx',ev.clientX-r.left+'px');e.style.setProperty('--my',ev.clientY-r.top+'px')}));
+const count=el=>{const m=el.textContent.match(/^(\d+(\.\d+)?)(%?)$/);if(!m||still)return;const end=+m[1],dp=m[2]?m[2].length-1:0,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dp)+m[3];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!still&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.style.setProperty('--d',Math.min(n++,5)*70+'ms');e.target.classList.add('in');e.target.querySelectorAll('dt').forEach(count);
+    setTimeout(()=>e.target.style.setProperty('--d','0s'),900)})},{rootMargin:'0px 0px -6% 0px'});
+  q('.case h2,.case .intro,.nums>div,.scale,.story>*,.sh,.wk,.about .wrap,.two>div,.contact').forEach(e=>{e.classList.add('rv');io.observe(e)})}
+const links=q('.nav a[href^="#"]:not(.logo)'),secs=['case','work','about','experience','contact'].map(i=>document.getElementById(i));
+const onNav=()=>{const max=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${max?Math.min(1,scrollY/max):0})`;
+  let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)on=s.id});if(max-scrollY<4)on='contact';
+  links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+on))};
+addEventListener('scroll',onNav,{passive:true});onNav();
+q('.xp details').forEach(d=>{const s=d.querySelector('summary'),ul=d.querySelector('ul');let anim;
+  s.addEventListener('click',ev=>{if(still)return;ev.preventDefault();anim?.cancel();const open=!d.open||d.dataset.closing==='1';
+    if(open){d.open=true;d.dataset.closing=''}else d.dataset.closing='1';
+    const full=ul.scrollHeight+'px';anim=ul.animate(open?[{height:'0px',opacity:0,marginBottom:'0px'},{height:full,opacity:1}]:[{height:full,opacity:1},{height:'0px',opacity:0,marginBottom:'0px'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+    anim.onfinish=()=>{if(!open)d.open=false;d.dataset.closing=''}})});
+q('.story figure img').forEach(im=>im.onclick=()=>openP(projects.findIndex(p=>p.t==='Fleet Management System')));
+}
 
 /* ---- tour: scroll position is the single source of truth ---- */
 const places=[
